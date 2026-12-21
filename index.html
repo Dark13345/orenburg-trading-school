@@ -35,7 +35,7 @@ header { border-bottom:1px solid #d6dacd }
 .hero .wrap { display:grid; grid-template-columns:1fr 1.07fr; align-items:center; gap:4%; padding-block:clamp(28px,4.6vw,72px) }
 .hero .wrap>div:first-child { padding-left:clamp(0px,1vw,18px) }
 .hero-photo { display:block; width:100%; aspect-ratio:1.28; object-fit:cover; object-position:57% center; border-radius:4px 56px 4px 4px }
-.meta,figcaption,.foot { font-size:13px }
+.meta,.foot { font-size:13px }
 .meta { display:flex; align-items:center; gap:10px; font-weight:650; letter-spacing:.09em; color:#6c4a36 }
 .meta::before { content:''; width:26px; height:3px; background:var(--rust) }
 h1 { font-size:clamp(42px,5.55vw,86px); font-weight:670; letter-spacing:-.07em; margin:22px 0 }
@@ -54,7 +54,6 @@ h3 { font-size:clamp(23px,2.1vw,32px); font-weight:550; margin-bottom:16px }
 #course h3 { color:#faf8ed }
 figure { margin:0 }
 .plot { display:block; width:100%; height:auto; background-image:linear-gradient(#e7efdf1c 1px,transparent 1px),linear-gradient(90deg,#e7efdf12 1px,transparent 1px);background-size:12.5% 25% }
-figcaption { margin-top:14px; color:#c1d4c6 }
 
 /* Course terms */
 .free { display:grid; grid-template-columns:1fr .95fr; align-items:start; gap:18px 8%; padding:clamp(44px,6.5vw,100px) clamp(6px,3vw,48px) }
@@ -95,7 +94,6 @@ form .button:hover {background:#81371f}
 #course {background:radial-gradient(ellipse at 2% 5%,#224a3f,transparent 58%),#102b25}
 #course figure {padding:clamp(12px,1.7vw,24px);background:#102820;border:1px solid #466055;border-radius:10px}
 .plot {cursor:crosshair;touch-action:pan-y}
-figcaption {border-top:1px solid #385247;padding-top:10px}
 .free .terms {border:1px solid #deceba;border-top:4px solid #a9502d;border-radius:8px;background:linear-gradient(125deg,#f7eddf,#efe0cb)}
 .outcome .reflection {display:block;position:relative;padding:14px 12px 14px 32px;background:#faf9ef;border-bottom:1px solid #c8d0bc;font-weight:550;line-height:1.4}
 .reflection:first-of-type {margin-top:18px;border-radius:4px 4px 0 0}
@@ -159,10 +157,10 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
     <path d="M0 0 V130" stroke="#f4c098" stroke-width="1" stroke-dasharray="3 4"/>
     <circle r="4" fill="#ffb57d" stroke="#17352e" stroke-width="2"/>
   </g>
-</svg><figcaption>Линейный график · учебная иллюстрация</figcaption></figure></div><div class="copy"><h3>Посмотрите, из чего состоит работа трейдера</h3><p>Если вам знакома дорога домой в пробке после смены, идея работы за компьютером может привлекать. Но как понять, понравится ли вам сама работа — следить за рынком, взвешивать риск и принимать решения?</p><p>Вводный курс даёт время присмотреться к профессии, прежде чем менять привычный график.</p></div></section>
+</svg></figure></div><div class="copy"><h3>Посмотрите, из чего состоит работа трейдера</h3><p>Если вам знакома дорога домой в пробке после смены, идея работы за компьютером может привлекать. Но как понять, понравится ли вам сама работа — следить за рынком, взвешивать риск и принимать решения?</p><p>Вводный курс даёт время присмотреться к профессии, прежде чем менять привычный график.</p></div></section>
 <section class="wrap free"><h2>Почему курс бесплатный?</h2><div class="copy"><p>Для преподавателя курс — способ познакомиться с вами и показать свой подход. Вы можете оценить его работу до того, как решите, хотите ли продолжать.</p><p class="terms"><strong><span>10%</span> от чистой прибыли</strong> — условие отдельного сопровождения после курса. Вы сами решаете, нужно ли оно вам.</p></div></section>
 <section class="wrap outcome"><img src="assets/notebook.webp" alt="" loading="lazy" decoding="async"><div><h2>Что будет через две недели?</h2><div class="copy"><h3>У вас будет собственное впечатление</h3><p>Вы познакомитесь с подходом преподавателя и сможете ответить для себя на два вопроса. <span class="reflection">Интересно ли вам дальше изучать трейдинг?</span> <span class="reflection">Хотите ли вы продолжать именно с этим наставником?</span></p></div></div></section>
-<section class="signup" id="signup"><div class="wrap"><div><h2>Запись на вводный курс</h2><p>Оренбург · 2 недели · бесплатно</p></div><form><p class="note">Демонстрационная форма. Для показа используйте вымышленные данные.</p><label>Имя<input required placeholder="Как к вам обращаться"></label><label>Контакт для связи<input required placeholder="Телефон или Telegram"></label><button class="button">Записаться на курс ↗</button><p class="note" role="status"></p></form></div></section>
+<section class="signup" id="signup"><div class="wrap"><div><h2>Запись на вводный курс</h2><p>Оренбург · 2 недели · бесплатно</p></div><form><label>Имя<input required placeholder="Как к вам обращаться"></label><label>Контакт для связи<input required placeholder="Телефон или Telegram"></label><button class="button">Записаться на курс ↗</button><p class="note" role="status"></p></form></div></section>
 </main><footer class="wrap foot">Школа трейдинга · Оренбург</footer>
 <script>
 const plot = document.querySelector('.plot');
