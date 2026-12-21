@@ -25,7 +25,7 @@ nav { min-height:76px; justify-content:space-between }
 .mark i:nth-child(2) {height:24px}.mark i:last-child{height:19px}
 .links { gap:28px; font-size:15px }.links a:hover{text-decoration:underline}
 .links a:last-child { padding:8px 16px; border:1px solid #aeb8ad; border-radius:22px }
-h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3,p { margin:0 }
 h1,h2,h3 { letter-spacing:-.055em; line-height:1.04; text-wrap:balance }
 
 /* Cover */
@@ -45,13 +45,16 @@ h2 { font-size:clamp(34px,3.8vw,60px); font-weight:600 }
 h3 { font-size:clamp(23px,2.1vw,32px); font-weight:550; margin-bottom:16px }
 .copy p+p {margin-top:16px}
 
-/* Chart and introduction */
-#course { background:#142f29; color:#faf8ed; border-radius:6px; display:grid; align-items:center; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:7%; padding:clamp(24px,4vw,60px) }
+/* Course introduction */
+#course { background:#142f29; color:#faf8ed; border-radius:6px; display:grid; align-items:start; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:7%; padding:clamp(24px,4vw,60px) }
 #course h2 { margin-bottom:30px }
 #course .copy { color:#d5e0d5; font-size:clamp(16px,1.25vw,19px) }
 #course h3 { color:#faf8ed }
-figure { margin:0 }
-.plot { display:block; width:100%; height:auto; background-image:linear-gradient(#e7efdf1c 1px,transparent 1px),linear-gradient(90deg,#e7efdf12 1px,transparent 1px);background-size:12.5% 25% }
+#course ul { margin:0; padding-left:1.2em; color:#d5e0d5 }
+#course li { padding-left:.2em }
+#course li+li { margin-top:.55em }
+#course li::marker { color:#ffb57d }
+#course .course-takeaway { margin-top:1.3em; padding-top:1em; border-top:1px solid #536e61; color:#faf8ed }
 
 /* Course terms */
 .free { display:grid; grid-template-columns:1fr .95fr; align-items:start; gap:18px 8%; padding:clamp(44px,6.5vw,100px) clamp(6px,3vw,48px) }
@@ -90,8 +93,6 @@ form .button:hover {background:#81371f}
 .hero h1 span {margin-top:.1em;color:#964527;font-size:.92em;letter-spacing:-.05em}
 .hero .button,.links a:last-child {display:inline-flex;align-items:center;gap:12px}
 #course {background:radial-gradient(ellipse at 2% 5%,#224a3f,transparent 58%),#102b25}
-#course figure {padding:clamp(12px,1.7vw,24px);background:#102820;border:1px solid #466055;border-radius:10px}
-.plot {cursor:crosshair;touch-action:pan-y}
 .free .terms {border:1px solid #deceba;border-top:4px solid #a9502d;border-radius:8px;background:linear-gradient(125deg,#f7eddf,#efe0cb)}
 .outcome .reflection {display:block;position:relative;padding:14px 12px 14px 32px;background:#faf9ef;border-bottom:1px solid #c8d0bc;font-weight:550;line-height:1.4}
 .reflection:first-of-type {margin-top:18px;border-radius:4px 4px 0 0}
@@ -131,6 +132,18 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
   .hero p {font-size:15px}
   .hero .button {margin-top:12px;padding:10px 16px}
 }
+
+.app-names,.app-phone {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.app-phone select,.phone-input {display:flex;align-items:center;width:100%;height:50px;margin:5px 0 14px;padding:0 12px;border:1px solid #aeb8ac;border-radius:5px;background:white;color:var(--ink);font:inherit}
+.app-phone select {display:block;text-overflow:ellipsis}
+.phone-input {gap:8px}.phone-input>span {font-weight:550;white-space:nowrap}
+.phone-input input {min-width:0;margin:0;padding:0;border:0;height:100%;outline:none;background:transparent}
+.phone-input:focus-within,.app-phone select:focus-visible {outline:2px solid #b65c39;outline-offset:1px}
+.policy-note {margin:14px 0 0;font-size:13px;color:var(--muted)}
+.school-footer {background:#10241f;color:#f4efe5}
+.footer-inner {display:flex;align-items:center;justify-content:space-between;gap:22px;padding-block:28px;font-size:14px}
+.footer-inner p {margin-top:5px;color:#c5d3c9}
+@media(max-width:700px){.app-names,.app-phone{grid-template-columns:1fr;gap:0}.footer-inner{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -138,49 +151,313 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
 <main id="top">
 <section class="hero"><div class="wrap"><div><h1>Первая школа трейдинга <span>в Оренбурге</span></h1><p>2 недели, чтобы познакомиться с трейдингом и понять, подходит ли вам эта профессия. Вводный курс бесплатный.</p><a class="button" href="#signup">Записаться на курс ↗</a></div>
 <div class="cover-frame"><img class="hero-photo" src="assets/lesson.webp" alt="Иллюстрация занятия: преподаватель и ученик разбирают график на экране" fetchpriority="high"></div></div></section>
-<section class="wrap" id="course"><div><h2>Почему трейдинг?</h2><figure><svg class="plot" viewBox="0 0 460 130" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="price-fill" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#9ed2ae" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#9ed2ae" stop-opacity="0"/>
-    </linearGradient>
-    <polyline id="price-trace" points="4,99.3 7,97.5 10,95.3 13,93.3 16,92.4 19,92.7 22,93.6 25,92.6 28,95.7 31,90.7 34,89.8 37,89.8 40,89.3 43,90.4 46,88.5 49,90.8 52,91.4 55,87.9 58,90 61,90.8 64,94 67,94.3 70,92.8 73,94 76,92.9 79,97.2 82,99.2 85,100.5 88,101.5 91,97.9 94,98 97,94.6 100,95.6 103,89.4 106,91.7 109,80.9 112,73.4 115,68 118,69.3 121,62.7 124,64.7 127,59.4 130,58.5 133,51.3 136,41.5 139,38.2 142,38.4 145,34 148,25.7 151,26.2 154,26.2 157,26.4 160,30.3 163,29.9 166,29.7 169,30.5 172,33 175,35.4 178,36.9 181,35.8 184,38.2 187,37.7 190,37 193,35.7 196,38.2 199,35.7 202,38.3 205,39.3 208,40.4 211,39.5 214,37.9 217,37.2 220,35 223,36.7 226,36.1 229,33.5 232,29.7 235,31.2 238,29.9 241,29.4 244,31.5 247,34 250,35 253,35 256,31 259,32.3 262,30.1 265,37.2 268,43.4 271,43.4 274,45.7 277,54.6 280,58.6 283,60.8 286,64.9 289,75.7 292,77.1 295,84.7 298,93.9 301,106.8 304,111 307,109.7 310,104.6 313,101.5 316,102.5 319,100.4 322,100.8 325,99 328,91.5 331,92.2 334,92 337,90.6 340,84.4 343,84.4 346,82.2 349,75.8 352,70.5 355,64.3 358,58.5 361,58.5 364,52.9 367,48.6 370,44.5 373,40.8 376,35.4 379,32.3 382,29.3 385,27.4 388,19.6 391,21.6 394,21 397,22.1 400,22.5 403,26 406,24.9 409,26 412,27.1 415,25.6 418,26.2 421,25.4 424,25.1 427,23.3 430,19 433,21.4 436,25.6 439,29.8 442,27.9 445,28.6 448,28.2 451,27.4 454,26.5"/>
-  </defs>
-  <polygon points="4,128 4,99.3 7,97.5 10,95.3 13,93.3 16,92.4 19,92.7 22,93.6 25,92.6 28,95.7 31,90.7 34,89.8 37,89.8 40,89.3 43,90.4 46,88.5 49,90.8 52,91.4 55,87.9 58,90 61,90.8 64,94 67,94.3 70,92.8 73,94 76,92.9 79,97.2 82,99.2 85,100.5 88,101.5 91,97.9 94,98 97,94.6 100,95.6 103,89.4 106,91.7 109,80.9 112,73.4 115,68 118,69.3 121,62.7 124,64.7 127,59.4 130,58.5 133,51.3 136,41.5 139,38.2 142,38.4 145,34 148,25.7 151,26.2 154,26.2 157,26.4 160,30.3 163,29.9 166,29.7 169,30.5 172,33 175,35.4 178,36.9 181,35.8 184,38.2 187,37.7 190,37 193,35.7 196,38.2 199,35.7 202,38.3 205,39.3 208,40.4 211,39.5 214,37.9 217,37.2 220,35 223,36.7 226,36.1 229,33.5 232,29.7 235,31.2 238,29.9 241,29.4 244,31.5 247,34 250,35 253,35 256,31 259,32.3 262,30.1 265,37.2 268,43.4 271,43.4 274,45.7 277,54.6 280,58.6 283,60.8 286,64.9 289,75.7 292,77.1 295,84.7 298,93.9 301,106.8 304,111 307,109.7 310,104.6 313,101.5 316,102.5 319,100.4 322,100.8 325,99 328,91.5 331,92.2 334,92 337,90.6 340,84.4 343,84.4 346,82.2 349,75.8 352,70.5 355,64.3 358,58.5 361,58.5 364,52.9 367,48.6 370,44.5 373,40.8 376,35.4 379,32.3 382,29.3 385,27.4 388,19.6 391,21.6 394,21 397,22.1 400,22.5 403,26 406,24.9 409,26 412,27.1 415,25.6 418,26.2 421,25.4 424,25.1 427,23.3 430,19 433,21.4 436,25.6 439,29.8 442,27.9 445,28.6 448,28.2 451,27.4 454,26.5 454,128" fill="url(#price-fill)"/>
-  <path d="M4 26.5 H454" fill="none" stroke="#92aa9d" stroke-width=".8" stroke-dasharray="2 4"/>
-  <use href="#price-trace" fill="none" stroke="#b7e5b6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="454" cy="26.5" r="3.3" fill="#b7e5b6" stroke="#e9ece2" stroke-width="1.5"/>
-  <g class="chart-probe" visibility="hidden">
-    <path d="M0 0 V130" stroke="#f4c098" stroke-width="1" stroke-dasharray="3 4"/>
-    <circle r="4" fill="#ffb57d" stroke="#17352e" stroke-width="2"/>
-  </g>
-</svg></figure></div><div class="copy"><h3>Посмотрите, из чего состоит работа трейдера</h3><p>Если вам знакома дорога домой в пробке после смены, идея работы за компьютером может привлекать. Но как понять, понравится ли вам сама работа — следить за рынком, взвешивать риск и принимать решения?</p><p>Вводный курс даёт время присмотреться к профессии, прежде чем менять привычный график.</p></div></section>
-<section class="wrap free"><h2>Почему курс бесплатный?</h2><div class="copy"><p>Для преподавателя курс — способ познакомиться с вами и показать свой подход. Вы можете оценить его работу до того, как решите, хотите ли продолжать.</p><p class="terms"><strong><span>10%</span> от чистой прибыли</strong> — условие отдельного сопровождения после курса. Вы сами решаете, нужно ли оно вам.</p></div></section>
+<section class="wrap" id="course" aria-labelledby="course-title">
+  <div>
+    <h2 id="course-title">Почему трейдинг?</h2>
+    <h3>Что хочется изменить в своей работе?</h3>
+    <ul>
+      <li>Задач становится больше, а зарплата остаётся прежней.</li>
+      <li>Рабочий день с 9 до 18, и личные планы приходится под него подстраивать.</li>
+      <li>Даже когда задачу можно решить из дома, нужно ехать в офис.</li>
+      <li>Утомляют бесконечные созвоны с коллегами и согласования с руководителем.</li>
+      <li>Сама работа перестала увлекать. Хочется попробовать что-то новое.</li>
+    </ul>
+  </div>
+  <div class="copy">
+    <h3>Как выглядит самостоятельная работа трейдера?</h3>
+    <p>Вы сами решаете, где работать, когда следить за рынком и когда сделать перерыв. Торговое решение можно принять самостоятельно — без совещания и одобрения начальника.</p>
+    <p>У такой свободы есть цена. Вы разбираете графики и новости, оцениваете возможные потери и решаете, стоит ли вообще открывать сделку. Оклад здесь никто не платит: результат заранее неизвестен, а сделка может закончиться убытком.</p>
+    <p class="course-takeaway">За 2 недели вводного курса вы сможете понять, интересна ли вам такая работа. Для этого не нужно увольняться с нынешнего места.</p>
+  </div>
+</section>
+<section class="wrap free"><h2>Почему курс бесплатный?</h2><div class="copy"><p>Для преподавателей курс — способ познакомиться с вами и показать свой подход. Вы можете оценить их работу до того, как решите, хотите ли продолжать.</p><p class="terms"><strong><span>10%</span> от чистой прибыли</strong> — условие отдельного сопровождения после курса. Вы сами решаете, нужно ли оно вам.</p></div></section>
 <section class="wrap outcome"><img src="assets/notebook.webp" alt="" loading="lazy" decoding="async"><div><h2>Что будет через две недели?</h2><div class="copy"><h3>У вас будет собственное впечатление</h3><p>Вы познакомитесь с подходом преподавателя и сможете ответить для себя на два вопроса. <span class="reflection">Интересно ли вам дальше изучать трейдинг?</span> <span class="reflection">Хотите ли вы продолжать именно с этим наставником?</span></p></div></div></section>
-<section class="signup" id="signup"><div class="wrap"><div><h2>Запись на вводный курс</h2><p>Оренбург · 2 недели · бесплатно</p></div><form><label>Имя<input required placeholder="Как к вам обращаться"></label><label>Контакт для связи<input required placeholder="Телефон или Telegram"></label><button class="button">Записаться на курс ↗</button><p class="note" role="status"></p></form></div></section>
-</main><footer class="wrap foot">Школа трейдинга · Оренбург</footer>
+<section class="signup" id="signup"><div class="wrap"><div><h2>Запись на вводный курс</h2><p>Оренбург · 2 недели · бесплатно</p></div><form id="course-application">
+  <div class="app-names">
+    <label>Имя<input name="name" autocomplete="given-name" required></label>
+    <label>Фамилия<input name="surname" autocomplete="family-name" required></label>
+  </div>
+  <div class="app-phone">
+    <label>Код страны<select id="phone-region" name="region"><option value="au" data-prefix="+61">Австралия (+61)</option>
+<option value="at" data-prefix="+43">Австрия (+43)</option>
+<option value="az" data-prefix="+994">Азербайджан (+994)</option>
+<option value="ax" data-prefix="+358">Аландские о-ва (+358)</option>
+<option value="al" data-prefix="+355">Албания (+355)</option>
+<option value="dz" data-prefix="+213">Алжир (+213)</option>
+<option value="as" data-prefix="+1">Американское Самоа (+1)</option>
+<option value="ai" data-prefix="+1">Ангилья (+1)</option>
+<option value="ao" data-prefix="+244">Ангола (+244)</option>
+<option value="ad" data-prefix="+376">Андорра (+376)</option>
+<option value="ag" data-prefix="+1">Антигуа и Барбуда (+1)</option>
+<option value="ar" data-prefix="+54">Аргентина (+54)</option>
+<option value="am" data-prefix="+374">Армения (+374)</option>
+<option value="aw" data-prefix="+297">Аруба (+297)</option>
+<option value="af" data-prefix="+93">Афганистан (+93)</option>
+<option value="bs" data-prefix="+1">Багамы (+1)</option>
+<option value="bd" data-prefix="+880">Бангладеш (+880)</option>
+<option value="bb" data-prefix="+1">Барбадос (+1)</option>
+<option value="bh" data-prefix="+973">Бахрейн (+973)</option>
+<option value="by" data-prefix="+375">Беларусь (+375)</option>
+<option value="bz" data-prefix="+501">Белиз (+501)</option>
+<option value="be" data-prefix="+32">Бельгия (+32)</option>
+<option value="bj" data-prefix="+229">Бенин (+229)</option>
+<option value="bm" data-prefix="+1">Бермудские о-ва (+1)</option>
+<option value="bg" data-prefix="+359">Болгария (+359)</option>
+<option value="bo" data-prefix="+591">Боливия (+591)</option>
+<option value="bq" data-prefix="+599">Бонэйр, Синт-Эстатиус и Саба (+599)</option>
+<option value="ba" data-prefix="+387">Босния и Герцеговина (+387)</option>
+<option value="bw" data-prefix="+267">Ботсвана (+267)</option>
+<option value="br" data-prefix="+55">Бразилия (+55)</option>
+<option value="io" data-prefix="+246">Британская территория в Индийском океане (+246)</option>
+<option value="bn" data-prefix="+673">Бруней (+673)</option>
+<option value="bf" data-prefix="+226">Буркина-Фасо (+226)</option>
+<option value="bi" data-prefix="+257">Бурунди (+257)</option>
+<option value="bt" data-prefix="+975">Бутан (+975)</option>
+<option value="vu" data-prefix="+678">Вануату (+678)</option>
+<option value="va" data-prefix="+39">Ватикан (+39)</option>
+<option value="gb" data-prefix="+44">Великобритания (+44)</option>
+<option value="hu" data-prefix="+36">Венгрия (+36)</option>
+<option value="ve" data-prefix="+58">Венесуэла (+58)</option>
+<option value="vg" data-prefix="+1">Виргинские о-ва (Великобритания) (+1)</option>
+<option value="vi" data-prefix="+1">Виргинские о-ва (США) (+1)</option>
+<option value="tl" data-prefix="+670">Восточный Тимор (+670)</option>
+<option value="vn" data-prefix="+84">Вьетнам (+84)</option>
+<option value="ga" data-prefix="+241">Габон (+241)</option>
+<option value="ht" data-prefix="+509">Гаити (+509)</option>
+<option value="gy" data-prefix="+592">Гайана (+592)</option>
+<option value="gm" data-prefix="+220">Гамбия (+220)</option>
+<option value="gh" data-prefix="+233">Гана (+233)</option>
+<option value="gp" data-prefix="+590">Гваделупа (+590)</option>
+<option value="gt" data-prefix="+502">Гватемала (+502)</option>
+<option value="gn" data-prefix="+224">Гвинея (+224)</option>
+<option value="gw" data-prefix="+245">Гвинея-Бисау (+245)</option>
+<option value="de" data-prefix="+49">Германия (+49)</option>
+<option value="gg" data-prefix="+44">Гернси (+44)</option>
+<option value="gi" data-prefix="+350">Гибралтар (+350)</option>
+<option value="hn" data-prefix="+504">Гондурас (+504)</option>
+<option value="hk" data-prefix="+852">Гонконг (САР) (+852)</option>
+<option value="gd" data-prefix="+1">Гренада (+1)</option>
+<option value="gl" data-prefix="+299">Гренландия (+299)</option>
+<option value="gr" data-prefix="+30">Греция (+30)</option>
+<option value="ge" data-prefix="+995">Грузия (+995)</option>
+<option value="gu" data-prefix="+1">Гуам (+1)</option>
+<option value="dk" data-prefix="+45">Дания (+45)</option>
+<option value="je" data-prefix="+44">Джерси (+44)</option>
+<option value="dj" data-prefix="+253">Джибути (+253)</option>
+<option value="dm" data-prefix="+1">Доминика (+1)</option>
+<option value="do" data-prefix="+1">Доминиканская Республика (+1)</option>
+<option value="eg" data-prefix="+20">Египет (+20)</option>
+<option value="zm" data-prefix="+260">Замбия (+260)</option>
+<option value="eh" data-prefix="+212">Западная Сахара (+212)</option>
+<option value="zw" data-prefix="+263">Зимбабве (+263)</option>
+<option value="il" data-prefix="+972">Израиль (+972)</option>
+<option value="in" data-prefix="+91">Индия (+91)</option>
+<option value="id" data-prefix="+62">Индонезия (+62)</option>
+<option value="jo" data-prefix="+962">Иордания (+962)</option>
+<option value="iq" data-prefix="+964">Ирак (+964)</option>
+<option value="ir" data-prefix="+98">Иран (+98)</option>
+<option value="ie" data-prefix="+353">Ирландия (+353)</option>
+<option value="is" data-prefix="+354">Исландия (+354)</option>
+<option value="es" data-prefix="+34">Испания (+34)</option>
+<option value="it" data-prefix="+39">Италия (+39)</option>
+<option value="ye" data-prefix="+967">Йемен (+967)</option>
+<option value="cv" data-prefix="+238">Кабо-Верде (+238)</option>
+<option value="kz" data-prefix="+7">Казахстан (+7)</option>
+<option value="kh" data-prefix="+855">Камбоджа (+855)</option>
+<option value="cm" data-prefix="+237">Камерун (+237)</option>
+<option value="ca" data-prefix="+1">Канада (+1)</option>
+<option value="qa" data-prefix="+974">Катар (+974)</option>
+<option value="ke" data-prefix="+254">Кения (+254)</option>
+<option value="cy" data-prefix="+357">Кипр (+357)</option>
+<option value="kg" data-prefix="+996">Киргизия (+996)</option>
+<option value="ki" data-prefix="+686">Кирибати (+686)</option>
+<option value="cn" data-prefix="+86">Китай (+86)</option>
+<option value="kp" data-prefix="+850">КНДР (+850)</option>
+<option value="cc" data-prefix="+61">Кокосовые о-ва (+61)</option>
+<option value="co" data-prefix="+57">Колумбия (+57)</option>
+<option value="km" data-prefix="+269">Коморы (+269)</option>
+<option value="cg" data-prefix="+242">Конго - Браззавиль (+242)</option>
+<option value="cd" data-prefix="+243">Конго - Киншаса (+243)</option>
+<option value="xk" data-prefix="+383">Косово (+383)</option>
+<option value="cr" data-prefix="+506">Коста-Рика (+506)</option>
+<option value="ci" data-prefix="+225">Кот-д’Ивуар (+225)</option>
+<option value="cu" data-prefix="+53">Куба (+53)</option>
+<option value="kw" data-prefix="+965">Кувейт (+965)</option>
+<option value="cw" data-prefix="+599">Кюрасао (+599)</option>
+<option value="la" data-prefix="+856">Лаос (+856)</option>
+<option value="lv" data-prefix="+371">Латвия (+371)</option>
+<option value="ls" data-prefix="+266">Лесото (+266)</option>
+<option value="lr" data-prefix="+231">Либерия (+231)</option>
+<option value="lb" data-prefix="+961">Ливан (+961)</option>
+<option value="ly" data-prefix="+218">Ливия (+218)</option>
+<option value="lt" data-prefix="+370">Литва (+370)</option>
+<option value="li" data-prefix="+423">Лихтенштейн (+423)</option>
+<option value="lu" data-prefix="+352">Люксембург (+352)</option>
+<option value="mu" data-prefix="+230">Маврикий (+230)</option>
+<option value="mr" data-prefix="+222">Мавритания (+222)</option>
+<option value="mg" data-prefix="+261">Мадагаскар (+261)</option>
+<option value="yt" data-prefix="+262">Майотта (+262)</option>
+<option value="mo" data-prefix="+853">Макао (САР) (+853)</option>
+<option value="mw" data-prefix="+265">Малави (+265)</option>
+<option value="my" data-prefix="+60">Малайзия (+60)</option>
+<option value="ml" data-prefix="+223">Мали (+223)</option>
+<option value="mv" data-prefix="+960">Мальдивы (+960)</option>
+<option value="mt" data-prefix="+356">Мальта (+356)</option>
+<option value="ma" data-prefix="+212">Марокко (+212)</option>
+<option value="mq" data-prefix="+596">Мартиника (+596)</option>
+<option value="mh" data-prefix="+692">Маршалловы о-ва (+692)</option>
+<option value="mx" data-prefix="+52">Мексика (+52)</option>
+<option value="mz" data-prefix="+258">Мозамбик (+258)</option>
+<option value="md" data-prefix="+373">Молдова (+373)</option>
+<option value="mc" data-prefix="+377">Монако (+377)</option>
+<option value="mn" data-prefix="+976">Монголия (+976)</option>
+<option value="ms" data-prefix="+1">Монтсеррат (+1)</option>
+<option value="mm" data-prefix="+95">Мьянма (Бирма) (+95)</option>
+<option value="na" data-prefix="+264">Намибия (+264)</option>
+<option value="nr" data-prefix="+674">Науру (+674)</option>
+<option value="np" data-prefix="+977">Непал (+977)</option>
+<option value="ne" data-prefix="+227">Нигер (+227)</option>
+<option value="ng" data-prefix="+234">Нигерия (+234)</option>
+<option value="nl" data-prefix="+31">Нидерланды (+31)</option>
+<option value="ni" data-prefix="+505">Никарагуа (+505)</option>
+<option value="nu" data-prefix="+683">Ниуэ (+683)</option>
+<option value="nz" data-prefix="+64">Новая Зеландия (+64)</option>
+<option value="nc" data-prefix="+687">Новая Каледония (+687)</option>
+<option value="no" data-prefix="+47">Норвегия (+47)</option>
+<option value="ac" data-prefix="+247">о-в Вознесения (+247)</option>
+<option value="im" data-prefix="+44">о-в Мэн (+44)</option>
+<option value="nf" data-prefix="+672">о-в Норфолк (+672)</option>
+<option value="cx" data-prefix="+61">о-в Рождества (+61)</option>
+<option value="sh" data-prefix="+290">о-в Св. Елены (+290)</option>
+<option value="ky" data-prefix="+1">о-ва Кайман (+1)</option>
+<option value="ck" data-prefix="+682">о-ва Кука (+682)</option>
+<option value="ae" data-prefix="+971">ОАЭ (+971)</option>
+<option value="om" data-prefix="+968">Оман (+968)</option>
+<option value="pk" data-prefix="+92">Пакистан (+92)</option>
+<option value="pw" data-prefix="+680">Палау (+680)</option>
+<option value="ps" data-prefix="+970">Палестинские территории (+970)</option>
+<option value="pa" data-prefix="+507">Панама (+507)</option>
+<option value="pg" data-prefix="+675">Папуа — Новая Гвинея (+675)</option>
+<option value="py" data-prefix="+595">Парагвай (+595)</option>
+<option value="pe" data-prefix="+51">Перу (+51)</option>
+<option value="pl" data-prefix="+48">Польша (+48)</option>
+<option value="pt" data-prefix="+351">Португалия (+351)</option>
+<option value="pr" data-prefix="+1">Пуэрто-Рико (+1)</option>
+<option value="kr" data-prefix="+82">Республика Корея (+82)</option>
+<option value="re" data-prefix="+262">Реюньон (+262)</option>
+<option value="ru" data-prefix="+7" selected>Россия (+7)</option>
+<option value="rw" data-prefix="+250">Руанда (+250)</option>
+<option value="ro" data-prefix="+40">Румыния (+40)</option>
+<option value="sv" data-prefix="+503">Сальвадор (+503)</option>
+<option value="ws" data-prefix="+685">Самоа (+685)</option>
+<option value="sm" data-prefix="+378">Сан-Марино (+378)</option>
+<option value="st" data-prefix="+239">Сан-Томе и Принсипи (+239)</option>
+<option value="sa" data-prefix="+966">Саудовская Аравия (+966)</option>
+<option value="mk" data-prefix="+389">Северная Македония (+389)</option>
+<option value="mp" data-prefix="+1">Северные Марианские о-ва (+1)</option>
+<option value="sc" data-prefix="+248">Сейшельские о-ва (+248)</option>
+<option value="bl" data-prefix="+590">Сен-Бартелеми (+590)</option>
+<option value="mf" data-prefix="+590">Сен-Мартен (+590)</option>
+<option value="pm" data-prefix="+508">Сен-Пьер и Микелон (+508)</option>
+<option value="sn" data-prefix="+221">Сенегал (+221)</option>
+<option value="vc" data-prefix="+1">Сент-Винсент и Гренадины (+1)</option>
+<option value="kn" data-prefix="+1">Сент-Китс и Невис (+1)</option>
+<option value="lc" data-prefix="+1">Сент-Люсия (+1)</option>
+<option value="rs" data-prefix="+381">Сербия (+381)</option>
+<option value="sg" data-prefix="+65">Сингапур (+65)</option>
+<option value="sx" data-prefix="+1">Синт-Мартен (+1)</option>
+<option value="sy" data-prefix="+963">Сирия (+963)</option>
+<option value="sk" data-prefix="+421">Словакия (+421)</option>
+<option value="si" data-prefix="+386">Словения (+386)</option>
+<option value="us" data-prefix="+1">Соединенные Штаты (+1)</option>
+<option value="sb" data-prefix="+677">Соломоновы о-ва (+677)</option>
+<option value="so" data-prefix="+252">Сомали (+252)</option>
+<option value="sd" data-prefix="+249">Судан (+249)</option>
+<option value="sr" data-prefix="+597">Суринам (+597)</option>
+<option value="sl" data-prefix="+232">Сьерра-Леоне (+232)</option>
+<option value="tj" data-prefix="+992">Таджикистан (+992)</option>
+<option value="th" data-prefix="+66">Таиланд (+66)</option>
+<option value="tw" data-prefix="+886">Тайвань (+886)</option>
+<option value="tz" data-prefix="+255">Танзания (+255)</option>
+<option value="tc" data-prefix="+1">Тёркс и Кайкос (+1)</option>
+<option value="tg" data-prefix="+228">Того (+228)</option>
+<option value="tk" data-prefix="+690">Токелау (+690)</option>
+<option value="to" data-prefix="+676">Тонга (+676)</option>
+<option value="tt" data-prefix="+1">Тринидад и Тобаго (+1)</option>
+<option value="tv" data-prefix="+688">Тувалу (+688)</option>
+<option value="tn" data-prefix="+216">Тунис (+216)</option>
+<option value="tm" data-prefix="+993">Туркменистан (+993)</option>
+<option value="tr" data-prefix="+90">Турция (+90)</option>
+<option value="ug" data-prefix="+256">Уганда (+256)</option>
+<option value="uz" data-prefix="+998">Узбекистан (+998)</option>
+<option value="ua" data-prefix="+380">Украина (+380)</option>
+<option value="wf" data-prefix="+681">Уоллис и Футуна (+681)</option>
+<option value="uy" data-prefix="+598">Уругвай (+598)</option>
+<option value="fo" data-prefix="+298">Фарерские о-ва (+298)</option>
+<option value="fm" data-prefix="+691">Федеративные Штаты Микронезии (+691)</option>
+<option value="fj" data-prefix="+679">Фиджи (+679)</option>
+<option value="ph" data-prefix="+63">Филиппины (+63)</option>
+<option value="fi" data-prefix="+358">Финляндия (+358)</option>
+<option value="fk" data-prefix="+500">Фолклендские о-ва (+500)</option>
+<option value="fr" data-prefix="+33">Франция (+33)</option>
+<option value="gf" data-prefix="+594">Французская Гвиана (+594)</option>
+<option value="pf" data-prefix="+689">Французская Полинезия (+689)</option>
+<option value="hr" data-prefix="+385">Хорватия (+385)</option>
+<option value="cf" data-prefix="+236">Центрально-Африканская Республика (+236)</option>
+<option value="td" data-prefix="+235">Чад (+235)</option>
+<option value="me" data-prefix="+382">Черногория (+382)</option>
+<option value="cz" data-prefix="+420">Чехия (+420)</option>
+<option value="cl" data-prefix="+56">Чили (+56)</option>
+<option value="ch" data-prefix="+41">Швейцария (+41)</option>
+<option value="se" data-prefix="+46">Швеция (+46)</option>
+<option value="sj" data-prefix="+47">Шпицберген и Ян-Майен (+47)</option>
+<option value="lk" data-prefix="+94">Шри-Ланка (+94)</option>
+<option value="ec" data-prefix="+593">Эквадор (+593)</option>
+<option value="gq" data-prefix="+240">Экваториальная Гвинея (+240)</option>
+<option value="er" data-prefix="+291">Эритрея (+291)</option>
+<option value="sz" data-prefix="+268">Эсватини (+268)</option>
+<option value="ee" data-prefix="+372">Эстония (+372)</option>
+<option value="et" data-prefix="+251">Эфиопия (+251)</option>
+<option value="za" data-prefix="+27">Южно-Африканская Республика (+27)</option>
+<option value="ss" data-prefix="+211">Южный Судан (+211)</option>
+<option value="jm" data-prefix="+1">Ямайка (+1)</option>
+<option value="jp" data-prefix="+81">Япония (+81)</option></select></label>
+    <label>Телефон<span class="phone-input"><span id="phone-prefix">+7</span><input name="phone" type="tel" autocomplete="tel-national" placeholder="999 123-45-67" required></span></label>
+  </div>
+  <label>E-mail<input type="email" name="email" autocomplete="email" placeholder="name@example.com" required></label>
+  <button class="button" type="submit">Отправить заявку</button>
+  <p class="policy-note">Отправляя заявку, вы соглашаетесь с <a href="https://botfx.nl/privacy-policy" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
+  <p class="note" role="status"></p>
+</form></div></section>
+</main><footer class="school-footer"><div class="wrap footer-inner">
+  <div><strong>ИП Князев Андрей Андреевич</strong><p>ИНН 560916267653 · ОГРНИП 324565800092333</p></div>
+  <a href="https://botfx.nl/privacy-policy" target="_blank" rel="noopener">Политика конфиденциальности</a>
+</div></footer>
 <script>
-const plot = document.querySelector('.plot');
-const trace = plot.querySelector('#price-trace').points;
-const probe = plot.querySelector('.chart-probe');
-function inspectChart(event) {
-  const pointer = new DOMPoint(event.clientX, event.clientY).matrixTransform(plot.getScreenCTM().inverse());
-  let nearest = trace[0];
-  for (const point of trace) {
-    if (Math.abs(point.x - pointer.x) < Math.abs(nearest.x - pointer.x)) nearest = point;
-  }
-  probe.setAttribute('transform', 'translate(' + nearest.x + ' 0)');
-  probe.querySelector('circle').setAttribute('cy', nearest.y);
-  probe.setAttribute('visibility', 'visible');
+const application = document.getElementById('course-application');
+const region = application.elements.region;
+const phone = application.elements.phone;
+const prefix = document.getElementById('phone-prefix');
+function checkPhone() {
+  const digits = phone.value.replace(/\D/g, '');
+  const validLength = ['ru', 'kz'].includes(region.value)
+    ? digits.length === 10
+    : digits.length >= 4 && digits.length + prefix.textContent.length - 1 <= 15;
+  const valid = /^[0-9 ()-]+$/.test(phone.value) && validLength;
+  phone.setCustomValidity(!phone.value || valid ? '' : 'Введите номер без кода страны и проверьте количество цифр.');
 }
-plot.addEventListener('pointermove', inspectChart);
-plot.addEventListener('pointerdown', inspectChart);
-for (const type of ['pointerleave', 'pointercancel']) {
-  plot.addEventListener(type, () => probe.setAttribute('visibility', 'hidden'));
+function updateRegion() {
+  prefix.textContent = region.selectedOptions[0].dataset.prefix;
+  phone.placeholder = ['ru','kz'].includes(region.value) ? '999 123-45-67' : 'Номер без кода страны';
+  checkPhone();
 }
-document.querySelector('form').addEventListener('submit', event => {
+region.addEventListener('change', updateRegion);
+phone.addEventListener('input', checkPhone);
+updateRegion();
+application.addEventListener('submit', event => {
   event.preventDefault();
-  event.currentTarget.reset();
-  event.currentTarget.querySelector('[role=status]').textContent = 'Демонстрация завершена. Данные не отправлялись.';
+  checkPhone();
+  if (!application.reportValidity()) return;
+  application.querySelector('[role=status]').textContent = 'Демонстрация завершена. Данные не отправлялись.';
 });
 </script></body></html>
