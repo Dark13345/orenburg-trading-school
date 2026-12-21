@@ -7,66 +7,78 @@
 <title>Школа трейдинга в Оренбурге — вводный курс</title>
 <style>
 @font-face {
-  font-family: 'Golos Text';
-  src: url('assets/GolosText.ttf') format('truetype');
-  font-weight: 400 900;
-  font-display: swap;
+  font-family:Golos; src:url('assets/GolosText.ttf') format('truetype');
+  font-weight:400 900; font-display:swap;
 }
-* { box-sizing: border-box }
-:root { --ink:#242421; --muted:#53544e; --paper:#faf9f5; --accent:#a84229; --line:#ddddd5 }
-body { margin:0; color:var(--ink); background:var(--paper); font:400 18px/1.55 'Golos Text',Arial,sans-serif }
-.wrap { width:min(1280px,91%); margin:auto }
-nav,.brand,.links { display:flex; align-items:center }
-nav { min-height:78px; justify-content:space-between; border-bottom:1px solid var(--line) }
-.brand { gap:11px; font-weight:650; text-decoration:none }
-.mark { display:flex; align-items:center; gap:3px; transform:skew(-12deg) }
-.mark i { width:6px; height:15px; background:var(--ink) }
-.mark i:nth-child(2) { height:26px }
-.mark i:last-child { height:20px }
+:root { --ink:#142d2a; --muted:#465953; --paper:#f8f6ef; --cream:#ede9da; --orange:#ffab77; --rust:#a74624 }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:400 18px/1.55 Golos,Arial,sans-serif }
+.wrap { width:min(1320px,93%); margin-inline:auto }
 a { color:inherit; text-underline-offset:5px }
-.links { gap:26px; font-size:15px }
-.links a { text-decoration:none }
-.links a:last-child { color:var(--accent); font-weight:600 }
-.links a:hover { text-decoration:underline }
-.hero .wrap { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:3.5%; padding-block:clamp(36px,5vw,76px) }
-.hero-photo { display:block; width:100%; aspect-ratio:1.28; object-fit:cover; object-position:50% 48%; border-radius:12px }
-.meta,figcaption,.foot { font-size:13px; color:var(--muted) }
-.meta { font-weight:600; letter-spacing:.09em }
+a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #d97136; outline-offset:3px }
+nav,.brand,.links { display:flex; align-items:center }
+nav { min-height:76px; justify-content:space-between }
+.brand,.links a,.button { text-decoration:none }
+.brand { gap:10px; font-size:17px; font-weight:660; letter-spacing:-.04em }
+.mark { display:flex; align-items:center; gap:3px; transform:skew(-12deg) }
+.mark i { width:5px; height:15px; background:var(--rust) }
+.mark i:nth-child(2) {height:24px}.mark i:last-child{height:19px}
+.links { gap:28px; font-size:15px }.links a:hover{text-decoration:underline}
+.links a:last-child { padding:8px 16px; border:1px solid #aeb8ad; border-radius:22px }
 h1,h2,h3,p,figure { margin:0 }
-h1,h2 { font-weight:620; line-height:1.04; letter-spacing:-.055em }
-h1 { margin:22px 0; font-size:clamp(40px,4.4vw,70px) }
-h1 span { display:block }
-.hero p { max-width:42ch; color:var(--muted) }
-.button { display:inline-block; padding:15px 23px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:600 16px/1.4 'Golos Text',Arial,sans-serif; text-decoration:none; cursor:pointer }
-.button:hover { background:#85331f }
-:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
-.hero .button { margin-top:27px }
-main section.wrap,.signup .wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:10% }
-main section.wrap { padding-block:64px; border-top:1px solid var(--line) }
-h2 { font-size:clamp(34px,3.8vw,56px) }
-h3 { font-size:24px; line-height:1.2; margin-bottom:12px; letter-spacing:-.035em }
-.copy p+p { margin-top:16px }
-figure { margin-top:24px; max-width:450px }
-.plot { height:150px; display:flex; align-items:flex-end; justify-content:space-evenly; padding:0 6%; background:repeating-linear-gradient(0deg,#dadbd3 0 1px,transparent 1px 30px) }
-.candle { position:relative; width:3%; height:var(--size); margin-bottom:var(--level); background:currentColor; color:#42443c }
-.candle.down { color:#92958a }
-.candle:before { content:''; position:absolute; width:2px; left:calc(50% - 1px); inset-block:-6px; background:currentColor }
-figcaption { padding-top:8px }
-.signup { background:#efefe9; padding-block:64px }
-.signup h2 { margin-bottom:20px }
-label { display:block; font-weight:600 }
-input { width:100%; margin:5px 0 16px; padding:12px; border:1px solid #989990; background:var(--paper); font:inherit; border-radius:8px }
-.note { font-size:14px; margin:12px 0; color:var(--muted) }
-.foot { padding-block:22px }
-@media(max-width:760px) {
-  .hero .wrap,main section.wrap,.signup .wrap { grid-template-columns:1fr; gap:24px }
-  .hero .wrap { padding-block:34px }
-  .hero-photo { aspect-ratio:1.65 }
-  h1 { font-size:clamp(35px,8.9vw,55px); margin:16px 0 }
-  main section.wrap,.signup { padding-block:40px }
-  .links a:first-child { display:none }
-  nav { min-height:64px }
-  .links,.brand { font-size:15px }
+h1,h2,h3 { letter-spacing:-.055em; line-height:1.04; text-wrap:balance }
+.hero .wrap { position:relative; isolation:isolate; overflow:hidden; background:#142620; color:#fff9ed; border-radius:20px; min-height:490px; display:flex; align-items:center }
+.hero-photo { position:absolute; z-index:-2; right:0; inset-block:0; height:100%; width:64%; object-fit:cover; object-position:57% center }
+.hero .wrap::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#142620 30%,rgba(20,38,32,.96) 39%,rgba(20,38,32,.3) 56%,transparent 71%) }
+.hero .wrap>div { width:50%; padding:clamp(28px,4vw,60px) }
+.meta,figcaption,.foot { font-size:13px }
+.meta { letter-spacing:.1em; font-weight:600; color:#f0d7b6 }
+.meta::before { content:''; display:inline-block; width:24px; height:2px; margin:0 10px 4px 0; background:var(--orange) }
+h1 { font-size:clamp(42px,4.7vw,74px); margin:22px 0; font-weight:650 }
+h1 span { display:block; color:var(--orange) }
+.hero p { max-width:39ch; color:#f0eee3 }
+.button { display:inline-block; background:var(--orange); color:#25251e; border:0; border-radius:9px; font:650 16px/1.4 Golos,Arial,sans-serif; padding:15px 23px; cursor:pointer }
+.button:hover { background:#ffc498 }.hero .button { margin-top:26px }
+h2 { font-size:clamp(34px,3.8vw,60px); font-weight:600 }
+h3 { font-size:clamp(24px,2.4vw,36px); font-weight:560; margin-bottom:18px }
+.copy p+p {margin-top:16px}
+#course { padding:clamp(48px,6vw,88px) 2%; display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:center }
+figure { margin-top:24px; max-width:520px; padding:16px 24px; background:#e9ece2; border-radius:14px }
+.plot { height:130px; display:flex; align-items:flex-end; justify-content:space-evenly; background:repeating-linear-gradient(0deg,#c9d1c5 0 1px,transparent 1px 32px) }
+.candle { position:relative; width:2.4%; height:var(--size); bottom:var(--level); color:#286956; background:currentColor }.candle.down {color:#b36542}
+.candle:before {content:'';position:absolute;left:calc(50% - 1px);width:2px;inset-block:-6px;background:inherit}
+figcaption { padding-top:10px; color:var(--muted) }
+.free { background:var(--cream); padding:clamp(24px,4vw,56px); border-radius:18px }
+.free h2 { margin-bottom:28px }
+.free .copy { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:8% }
+.free .terms { margin:0; border-left:1px solid #bcc2b3; padding-left:9% }
+.terms strong { display:block; margin-bottom:8px; color:#914522; font-size:clamp(25px,2.5vw,39px); letter-spacing:-.05em; line-height:1.1 }
+.outcome,.signup .wrap { display:grid; grid-template-columns:1fr 1fr; gap:8% }
+.outcome { padding:clamp(48px,7vw,100px) 2% }
+.signup { background:#16342f; color:var(--paper); padding-block:clamp(44px,6vw,84px) }
+.signup .wrap { padding-inline:2% }.signup h2 {margin-bottom:18px}.signup p{color:#e0e7dc}
+form { width:100%; max-width:510px }.note {font-size:14px;margin:0 0 16px}.note:last-child{margin:12px 0 0}
+label {display:block;font-weight:550;font-size:15px}
+input {display:block;width:100%;padding:13px 15px;margin:5px 0 14px;border:1px solid #c8d0c4;border-radius:8px;background:#faf9f2;font:inherit;color:var(--ink)}
+.foot { padding-block:24px;color:var(--muted) }
+@media(max-width:860px) {
+  body {font-size:16px}.hero .wrap {min-height:390px}.hero .wrap>div{padding:25px}
+  h1{font-size:clamp(36px,4.8vw,46px)}nav{min-height:62px}
+}
+@media(max-width:680px) {
+  .wrap {width:92%}.hero .wrap{display:flex;flex-direction:column;align-items:stretch;min-height:0;border-radius:15px}
+  .hero .wrap>div{width:100%;padding:27px 22px 23px}.hero .wrap::before{display:none}
+  .hero-photo {position:static;width:100%;height:auto;aspect-ratio:1.65;object-position:55% 48%;z-index:auto}
+  h1{font-size:clamp(37px,9vw,54px);margin:17px 0}.hero .button{margin-top:18px}
+  .links{gap:12px}.links a:first-child{display:none}.brand,.links{font-size:14px}
+  #course,.free .copy,.outcome,.signup .wrap{grid-template-columns:1fr;gap:24px}
+  #course,.outcome,.signup .wrap{padding-inline:1%}.free .terms{border:0;border-top:1px solid #bcc2b3;padding:18px 0 0}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:600px) {
+  nav{min-height:48px}.hero .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:0}
+  .hero .wrap>div{width:auto;padding:20px}.hero .wrap::before{display:none}
+  .hero-photo{position:static;width:100%;height:100%;min-height:0;max-height:370px;z-index:auto}
+  h1{font-size:clamp(30px,4.4vw,44px);margin:10px 0}.hero p{font-size:15px}.hero .button{margin-top:13px;padding:10px 16px}
 }
 </style>
 </head>
@@ -74,10 +86,10 @@ input { width:100%; margin:5px 0 16px; padding:12px; border:1px solid #989990; b
 <header><nav class="wrap" aria-label="Основная навигация"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Школа трейдинга</a><div class="links"><a href="#course">О курсе</a><a href="#signup">Записаться ↗</a></div></nav></header>
 <main id="top">
 <section class="hero"><div class="wrap"><div><div class="meta">ОРЕНБУРГ / ВВОДНЫЙ КУРС</div><h1>Школа трейдинга <span>в Оренбурге</span></h1><p>Две недели, чтобы познакомиться с трейдингом и понять, подходит ли вам эта профессия. Вводный курс бесплатный.</p><a class="button" href="#signup">Записаться на курс ↗</a></div>
-<img class="hero-photo" src="assets/school.jpg" alt="Совместная работа за большим столом" fetchpriority="high"></div></section>
+<img class="hero-photo" src="assets/lesson.webp" alt="Иллюстрация занятия: преподаватель и ученик разбирают график на экране" fetchpriority="high"></div></section>
 <section class="wrap" id="course"><div><h2>Почему трейдинг?</h2><figure><div class="plot" aria-hidden="true"></div><figcaption>Свечной график · учебная иллюстрация</figcaption></figure></div><div class="copy"><h3>Посмотрите, из чего состоит работа трейдера</h3><p>Если вам знакома дорога домой в пробке после смены, идея работы за компьютером может привлекать. Но как понять, понравится ли вам сама работа — следить за рынком, взвешивать риск и принимать решения?</p><p>Вводный курс даёт время присмотреться к профессии, прежде чем менять привычный график.</p></div></section>
-<section class="wrap"><h2>Почему курс бесплатный?</h2><div class="copy"><p>Для преподавателя курс — способ познакомиться с вами и показать свой подход. Вы можете оценить его работу до того, как решите, хотите ли продолжать.</p><p class="terms"><strong>10% от чистой прибыли</strong> — условие отдельного сопровождения после курса. Вы сами решаете, нужно ли оно вам.</p></div></section>
-<section class="wrap"><h2>Что будет через две недели?</h2><div class="copy"><h3>У вас будет собственное впечатление</h3><p>Вы познакомитесь с подходом преподавателя и сможете ответить для себя на два вопроса. Интересно ли вам дальше изучать трейдинг? Хотите ли вы продолжать именно с этим наставником?</p></div></section>
+<section class="wrap free"><h2>Почему курс бесплатный?</h2><div class="copy"><p>Для преподавателя курс — способ познакомиться с вами и показать свой подход. Вы можете оценить его работу до того, как решите, хотите ли продолжать.</p><p class="terms"><strong>10% от чистой прибыли</strong> — условие отдельного сопровождения после курса. Вы сами решаете, нужно ли оно вам.</p></div></section>
+<section class="wrap outcome"><h2>Что будет через две недели?</h2><div class="copy"><h3>У вас будет собственное впечатление</h3><p>Вы познакомитесь с подходом преподавателя и сможете ответить для себя на два вопроса. Интересно ли вам дальше изучать трейдинг? Хотите ли вы продолжать именно с этим наставником?</p></div></section>
 <section class="signup" id="signup"><div class="wrap"><div><h2>Запись на вводный курс</h2><p>Оренбург · 2 недели · бесплатно</p></div><form><p class="note">Демонстрационная форма. Для показа используйте вымышленные данные.</p><label>Имя<input required placeholder="Как к вам обращаться"></label><label>Контакт для связи<input required placeholder="Телефон или Telegram"></label><button class="button">Записаться на курс ↗</button><p class="note" role="status"></p></form></div></section>
 </main><footer class="wrap foot">Школа трейдинга · Оренбург</footer>
 <script>
