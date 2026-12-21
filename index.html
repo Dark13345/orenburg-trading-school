@@ -84,13 +84,13 @@ form .button:hover {background:#81371f}
 .foot {padding-block:22px;color:var(--muted)}
 
 
-/* The photograph and its paper caption share one cover. */
-.hero .wrap {grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:end;padding-block:28px clamp(36px,4.2vw,64px)}
-.cover-frame {grid-column:4/-1;grid-row:1;align-self:stretch;background:#1f3028;border-radius:12px;overflow:hidden}
-.cover-frame img {display:block;width:100%;height:100%;aspect-ratio:1.75;object-fit:cover;object-position:56% center;border-radius:0}
-.hero .wrap>div:first-child {grid-column:1/6;grid-row:1;z-index:1;margin:clamp(35px,5vw,80px) 0 20px;padding:clamp(20px,2.6vw,42px);background:#fffaf0;border-top:4px solid #aa5935;border-radius:2px;box-shadow:0 12px 36px #26382114}
-.hero h1 {font-size:clamp(40px,4.5vw,70px);margin:18px 0}
-.hero h1 span {font-family:Georgia,serif;font-weight:normal;font-style:italic;letter-spacing:-.055em}
+.hero {padding-block:clamp(16px,2.4vw,36px) clamp(28px,3.8vw,58px)}
+.hero .wrap {grid-template-columns:minmax(0, .96fr) minmax(0,1.04fr);gap:0;align-items:stretch;padding:0;background:#eee9dc;border-radius:16px;overflow:hidden}
+.hero .wrap>div:first-child {align-self:center;padding:clamp(24px,3.6vw,56px)}
+.cover-frame {position:relative;min-height:clamp(345px,32vw,495px)}
+.cover-frame img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center;border-radius:0}
+.hero h1 {font-size:clamp(30px,3.7vw,58px);line-height:1.04;margin:20px 0;font-weight:650;letter-spacing:-.055em}
+.hero h1 span {margin-top:.1em;color:#964527;font-size:.92em;letter-spacing:-.05em}
 .hero .button,.links a:last-child {display:inline-flex;align-items:center;gap:12px}
 #course {background:radial-gradient(ellipse at 2% 5%,#224a3f,transparent 58%),#102b25}
 #course figure {padding:clamp(12px,1.7vw,24px);background:#102820;border:1px solid #466055;border-radius:10px}
@@ -121,20 +121,20 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
   .signup .wrap{padding:0}.signup h2{margin-bottom:14px}
 }
 @media(max-width:700px) {
-  .hero .wrap {display:grid;grid-template-columns:1fr;padding-block:18px 32px;gap:0}
-  .cover-frame {grid-area:1/1;align-self:start;border-radius:9px}
-  .cover-frame img {height:auto;aspect-ratio:1.65;object-position:55% 40%}
-  .hero .wrap>div:first-child {grid-area:2/1;margin:-18px 12px 0;padding:20px;background:#fffaf0}
-  .hero h1 {font-size:clamp(34px,8.5vw,50px);margin:12px 0}
+  .hero .wrap {grid-template-columns:1fr;padding:0;gap:0}
+  .hero .wrap>div:first-child {padding:24px clamp(18px,5vw,32px)}
+  .cover-frame {min-height:0;aspect-ratio:1.72}
+  .hero h1 {font-size:clamp(28px,7.7vw,44px);margin:14px 0}
   .hero .meta {font-size:11px}
 }
 @media(orientation:landscape) and (max-height:520px) and (min-width:560px) {
-  nav{min-height:48px}.hero .wrap{grid-template-columns:1fr 1.1fr;gap:0;padding-block:16px}
-  .hero .wrap>div:first-child {grid-area:1/1;margin:0;padding:15px}
-  .cover-frame {grid-area:1/2;align-self:stretch}
-  .cover-frame img {height:100%;aspect-ratio:auto}
-  .hero h1{font-size:clamp(29px,4vw,40px);margin:8px 0}.hero p{font-size:15px}
-  .hero .button{margin-top:12px;padding:10px 16px}
+  nav{min-height:48px}.hero {padding-block:12px 24px}
+  .hero .wrap {grid-template-columns:1fr 1fr;padding:0;gap:0}
+  .hero .wrap>div:first-child {padding:18px}
+  .cover-frame {min-height:0;aspect-ratio:auto}
+  .hero h1 {font-size:clamp(24px,3.6vw,36px);margin:9px 0}
+  .hero p {font-size:15px}
+  .hero .button {margin-top:12px;padding:10px 16px}
 }
 </style>
 </head>
