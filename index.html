@@ -35,9 +35,7 @@ header { border-bottom:1px solid #d6dacd }
 .hero .wrap { display:grid; grid-template-columns:1fr 1.07fr; align-items:center; gap:4%; padding-block:clamp(28px,4.6vw,72px) }
 .hero .wrap>div:first-child { padding-left:clamp(0px,1vw,18px) }
 .hero-photo { display:block; width:100%; aspect-ratio:1.28; object-fit:cover; object-position:57% center; border-radius:4px 56px 4px 4px }
-.meta,.foot { font-size:13px }
-.meta { display:flex; align-items:center; gap:10px; font-weight:650; letter-spacing:.09em; color:#6c4a36 }
-.meta::before { content:''; width:26px; height:3px; background:var(--rust) }
+.foot { font-size:13px }
 h1 { font-size:clamp(42px,5.55vw,86px); font-weight:670; letter-spacing:-.07em; margin:22px 0 }
 h1 span { display:block; color:#9d4426 }
 .hero p { max-width:42ch; color:#40544c }
@@ -123,7 +121,6 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
   .hero .wrap>div:first-child {padding:24px clamp(18px,5vw,32px)}
   .cover-frame {min-height:0;aspect-ratio:1.72}
   .hero h1 {font-size:clamp(28px,7.7vw,44px);margin:14px 0}
-  .hero .meta {font-size:11px}
 }
 @media(orientation:landscape) and (max-height:520px) and (min-width:560px) {
   nav{min-height:48px}.hero {padding-block:12px 24px}
@@ -139,7 +136,7 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
 <body>
 <header><nav class="wrap" aria-label="Основная навигация"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Школа трейдинга</a><div class="links"><a href="#course">О курсе</a><a href="#signup">Записаться ↗</a></div></nav></header>
 <main id="top">
-<section class="hero"><div class="wrap"><div><div class="meta">ОРЕНБУРГ / ВВОДНЫЙ КУРС</div><h1>Школа трейдинга <span>в Оренбурге</span></h1><p>Две недели, чтобы познакомиться с трейдингом и понять, подходит ли вам эта профессия. Вводный курс бесплатный.</p><a class="button" href="#signup">Записаться на курс ↗</a></div>
+<section class="hero"><div class="wrap"><div><h1>Первая школа трейдинга <span>в Оренбурге</span></h1><p>2 недели, чтобы познакомиться с трейдингом и понять, подходит ли вам эта профессия. Вводный курс бесплатный.</p><a class="button" href="#signup">Записаться на курс ↗</a></div>
 <div class="cover-frame"><img class="hero-photo" src="assets/lesson.webp" alt="Иллюстрация занятия: преподаватель и ученик разбирают график на экране" fetchpriority="high"></div></div></section>
 <section class="wrap" id="course"><div><h2>Почему трейдинг?</h2><figure><svg class="plot" viewBox="0 0 460 130" aria-hidden="true" focusable="false">
   <defs>
