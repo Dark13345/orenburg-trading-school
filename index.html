@@ -83,17 +83,24 @@ form .button {width:100%;margin-top:8px;background:#a74424}
 form .button:hover {background:#81371f}
 .foot {padding-block:22px;color:var(--muted)}
 
-.cover-frame { position:relative; isolation:isolate; padding:0 10px 10px 0 }
-.cover-frame::before { content:''; position:absolute; inset:12% 0 0 12%; background:#d29c71; border-radius:0 48px 6px 6px; z-index:-1 }
-.cover-frame img {border-radius:8px 48px 8px 8px}
+
+/* The photograph and its paper caption share one cover. */
+.hero .wrap {grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:end;padding-block:28px clamp(36px,4.2vw,64px)}
+.cover-frame {grid-column:4/-1;grid-row:1;align-self:stretch;background:#1f3028;border-radius:12px;overflow:hidden}
+.cover-frame img {display:block;width:100%;height:100%;aspect-ratio:1.75;object-fit:cover;object-position:56% center;border-radius:0}
+.hero .wrap>div:first-child {grid-column:1/6;grid-row:1;z-index:1;margin:clamp(35px,5vw,80px) 0 20px;padding:clamp(20px,2.6vw,42px);background:#fffaf0;border-top:4px solid #aa5935;border-radius:2px;box-shadow:0 12px 36px #26382114}
+.hero h1 {font-size:clamp(40px,4.5vw,70px);margin:18px 0}
+.hero h1 span {font-family:Georgia,serif;font-weight:normal;font-style:italic;letter-spacing:-.055em}
 .hero .button,.links a:last-child {display:inline-flex;align-items:center;gap:12px}
 #course {background:radial-gradient(ellipse at 2% 5%,#224a3f,transparent 58%),#102b25}
 #course figure {padding:clamp(12px,1.7vw,24px);background:#102820;border:1px solid #466055;border-radius:10px}
 .plot {cursor:crosshair;touch-action:pan-y}
 figcaption {border-top:1px solid #385247;padding-top:10px}
 .free .terms {border:1px solid #deceba;border-top:4px solid #a9502d;border-radius:8px;background:linear-gradient(125deg,#f7eddf,#efe0cb)}
-.outcome .reflection {display:block;position:relative;margin-top:12px;padding:12px 0 0 22px;border-top:1px solid #b9c3b4;font-weight:550}
-.reflection::before {content:'';position:absolute;left:2px;top:21px;width:7px;height:7px;background:#a65430;transform:rotate(45deg)}
+.outcome .reflection {display:block;position:relative;padding:14px 12px 14px 32px;background:#faf9ef;border-bottom:1px solid #c8d0bc;font-weight:550;line-height:1.4}
+.reflection:first-of-type {margin-top:18px;border-radius:4px 4px 0 0}
+.reflection:last-of-type {border-radius:0 0 4px 4px}
+.reflection::before {content:'';position:absolute;left:13px;top:21px;width:7px;height:7px;border:1.5px solid #8a6143;border-radius:50%}
 .signup .wrap>div>p {display:inline-block;padding:10px 15px;border:1px solid #73877b;border-radius:24px;color:#ffe1bc}
 input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offset:1px}
 @media(min-width:701px) {
@@ -113,19 +120,21 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
   .outcome{gap:0}.outcome img{min-height:0;height:auto;aspect-ratio:2}
   .signup .wrap{padding:0}.signup h2{margin-bottom:14px}
 }
-@media(max-width:700px) and (orientation:portrait) {
-  .hero .wrap {gap:0}
-  .hero .wrap>div:first-child {display:contents}
-  .hero .meta {grid-row:1}
-  .hero h1 {grid-row:2;margin:13px 0 18px}
-  .cover-frame {grid-row:3;padding:0 6px 6px 0}
-  .hero p {grid-row:4;margin-top:16px}
-  .hero .button {grid-row:5;justify-self:start;margin-top:16px}
+@media(max-width:700px) {
+  .hero .wrap {display:grid;grid-template-columns:1fr;padding-block:18px 32px;gap:0}
+  .cover-frame {grid-area:1/1;align-self:start;border-radius:9px}
+  .cover-frame img {height:auto;aspect-ratio:1.65;object-position:55% 40%}
+  .hero .wrap>div:first-child {grid-area:2/1;margin:-18px 12px 0;padding:20px;background:#fffaf0}
+  .hero h1 {font-size:clamp(34px,8.5vw,50px);margin:12px 0}
+  .hero .meta {font-size:11px}
 }
 @media(orientation:landscape) and (max-height:520px) and (min-width:560px) {
-  nav{min-height:48px}.hero .wrap{grid-template-columns:1fr 1fr;gap:4%;padding-block:18px}
-  h1{font-size:clamp(30px,4.2vw,44px);margin:10px 0}.hero p{font-size:15px}
-  .hero .button{margin-top:13px;padding:10px 16px}.hero-photo{height:100%;max-height:340px;aspect-ratio:auto}
+  nav{min-height:48px}.hero .wrap{grid-template-columns:1fr 1.1fr;gap:0;padding-block:16px}
+  .hero .wrap>div:first-child {grid-area:1/1;margin:0;padding:15px}
+  .cover-frame {grid-area:1/2;align-self:stretch}
+  .cover-frame img {height:100%;aspect-ratio:auto}
+  .hero h1{font-size:clamp(29px,4vw,40px);margin:8px 0}.hero p{font-size:15px}
+  .hero .button{margin-top:12px;padding:10px 16px}
 }
 </style>
 </head>
