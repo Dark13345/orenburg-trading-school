@@ -33,7 +33,7 @@ header { border-bottom:1px solid #d6dacd }
 .brand .mark { padding:7px; background:var(--ink); border-radius:7px; transform:none }
 .brand .mark i { width:3px; background:var(--orange); transform:skew(-10deg) }
 .hero .wrap { display:grid; grid-template-columns:1fr 1.07fr; align-items:center; gap:4%; padding-block:clamp(28px,4.6vw,72px) }
-.hero .wrap>div { padding-left:clamp(0px,1vw,18px) }
+.hero .wrap>div:first-child { padding-left:clamp(0px,1vw,18px) }
 .hero-photo { display:block; width:100%; aspect-ratio:1.28; object-fit:cover; object-position:57% center; border-radius:4px 56px 4px 4px }
 .meta,figcaption,.foot { font-size:13px }
 .meta { display:flex; align-items:center; gap:10px; font-weight:650; letter-spacing:.09em; color:#6c4a36 }
@@ -82,18 +82,45 @@ input {display:block;width:100%;padding:13px;margin:5px 0 14px;border:1px solid 
 form .button {width:100%;margin-top:8px;background:#a74424}
 form .button:hover {background:#81371f}
 .foot {padding-block:22px;color:var(--muted)}
+
+.cover-frame { position:relative; isolation:isolate; padding:0 10px 10px 0 }
+.cover-frame::before { content:''; position:absolute; inset:12% 0 0 12%; background:#d29c71; border-radius:0 48px 6px 6px; z-index:-1 }
+.cover-frame img {border-radius:8px 48px 8px 8px}
+.hero .button,.links a:last-child {display:inline-flex;align-items:center;gap:12px}
+#course {background:radial-gradient(ellipse at 2% 5%,#224a3f,transparent 58%),#102b25}
+#course figure {padding:clamp(12px,1.7vw,24px);background:#102820;border:1px solid #466055;border-radius:10px}
+.plot {cursor:crosshair;touch-action:pan-y}
+figcaption {border-top:1px solid #385247;padding-top:10px}
+.free .terms {border:1px solid #deceba;border-top:4px solid #a9502d;border-radius:8px;background:linear-gradient(125deg,#f7eddf,#efe0cb)}
+.outcome .reflection {display:block;position:relative;margin-top:12px;padding:12px 0 0 22px;border-top:1px solid #b9c3b4;font-weight:550}
+.reflection::before {content:'';position:absolute;left:2px;top:21px;width:7px;height:7px;background:#a65430;transform:rotate(45deg)}
+.signup .wrap>div>p {display:inline-block;padding:10px 15px;border:1px solid #73877b;border-radius:24px;color:#ffe1bc}
+input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offset:1px}
+@media(min-width:701px) {
+  .signup .wrap {align-items:start}
+  .signup .wrap>div {padding-top:clamp(18px,3vw,48px)}
+}
 @media(max-width:900px) {
   body {font-size:16px}nav{min-height:64px}
   .hero-photo {aspect-ratio:1.05;border-top-right-radius:32px}
 }
 @media(max-width:700px) {
   .wrap {width:92%}.hero .wrap,#course,.free,.outcome,.signup .wrap {grid-template-columns:1fr;gap:22px}
-  .hero .wrap>div {padding:0}.hero .wrap{padding-block:28px}.hero-photo{aspect-ratio:1.7}
+  .hero .wrap>div:first-child {padding:0}.hero .wrap{padding-block:28px}.hero-photo{aspect-ratio:1.7}
   h1{font-size:clamp(40px,10vw,62px);margin:16px 0}.hero .button{margin-top:18px}
   .links{gap:12px}.links a:first-child{display:none}.brand,.links{font-size:14px}
   .free .terms,.free .copy>p:first-child{grid-row:auto;grid-column:auto}
   .outcome{gap:0}.outcome img{min-height:0;height:auto;aspect-ratio:2}
   .signup .wrap{padding:0}.signup h2{margin-bottom:14px}
+}
+@media(max-width:700px) and (orientation:portrait) {
+  .hero .wrap {gap:0}
+  .hero .wrap>div:first-child {display:contents}
+  .hero .meta {grid-row:1}
+  .hero h1 {grid-row:2;margin:13px 0 18px}
+  .cover-frame {grid-row:3;padding:0 6px 6px 0}
+  .hero p {grid-row:4;margin-top:16px}
+  .hero .button {grid-row:5;justify-self:start;margin-top:16px}
 }
 @media(orientation:landscape) and (max-height:520px) and (min-width:560px) {
   nav{min-height:48px}.hero .wrap{grid-template-columns:1fr 1fr;gap:4%;padding-block:18px}
@@ -106,7 +133,7 @@ form .button:hover {background:#81371f}
 <header><nav class="wrap" aria-label="Основная навигация"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Школа трейдинга</a><div class="links"><a href="#course">О курсе</a><a href="#signup">Записаться ↗</a></div></nav></header>
 <main id="top">
 <section class="hero"><div class="wrap"><div><div class="meta">ОРЕНБУРГ / ВВОДНЫЙ КУРС</div><h1>Школа трейдинга <span>в Оренбурге</span></h1><p>Две недели, чтобы познакомиться с трейдингом и понять, подходит ли вам эта профессия. Вводный курс бесплатный.</p><a class="button" href="#signup">Записаться на курс ↗</a></div>
-<img class="hero-photo" src="assets/lesson.webp" alt="Иллюстрация занятия: преподаватель и ученик разбирают график на экране" fetchpriority="high"></div></section>
+<div class="cover-frame"><img class="hero-photo" src="assets/lesson.webp" alt="Иллюстрация занятия: преподаватель и ученик разбирают график на экране" fetchpriority="high"></div></div></section>
 <section class="wrap" id="course"><div><h2>Почему трейдинг?</h2><figure><svg class="plot" viewBox="0 0 460 130" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="price-fill" x2="0" y2="1" gradientUnits="objectBoundingBox">
@@ -119,12 +146,34 @@ form .button:hover {background:#81371f}
   <path d="M4 26.5 H454" fill="none" stroke="#92aa9d" stroke-width=".8" stroke-dasharray="2 4"/>
   <use href="#price-trace" fill="none" stroke="#b7e5b6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="454" cy="26.5" r="3.3" fill="#b7e5b6" stroke="#e9ece2" stroke-width="1.5"/>
+  <g class="chart-probe" visibility="hidden">
+    <path d="M0 0 V130" stroke="#f4c098" stroke-width="1" stroke-dasharray="3 4"/>
+    <circle r="4" fill="#ffb57d" stroke="#17352e" stroke-width="2"/>
+  </g>
 </svg><figcaption>Линейный график · учебная иллюстрация</figcaption></figure></div><div class="copy"><h3>Посмотрите, из чего состоит работа трейдера</h3><p>Если вам знакома дорога домой в пробке после смены, идея работы за компьютером может привлекать. Но как понять, понравится ли вам сама работа — следить за рынком, взвешивать риск и принимать решения?</p><p>Вводный курс даёт время присмотреться к профессии, прежде чем менять привычный график.</p></div></section>
 <section class="wrap free"><h2>Почему курс бесплатный?</h2><div class="copy"><p>Для преподавателя курс — способ познакомиться с вами и показать свой подход. Вы можете оценить его работу до того, как решите, хотите ли продолжать.</p><p class="terms"><strong><span>10%</span> от чистой прибыли</strong> — условие отдельного сопровождения после курса. Вы сами решаете, нужно ли оно вам.</p></div></section>
-<section class="wrap outcome"><img src="assets/notebook.webp" alt="" loading="lazy" decoding="async"><div><h2>Что будет через две недели?</h2><div class="copy"><h3>У вас будет собственное впечатление</h3><p>Вы познакомитесь с подходом преподавателя и сможете ответить для себя на два вопроса. Интересно ли вам дальше изучать трейдинг? Хотите ли вы продолжать именно с этим наставником?</p></div></div></section>
+<section class="wrap outcome"><img src="assets/notebook.webp" alt="" loading="lazy" decoding="async"><div><h2>Что будет через две недели?</h2><div class="copy"><h3>У вас будет собственное впечатление</h3><p>Вы познакомитесь с подходом преподавателя и сможете ответить для себя на два вопроса. <span class="reflection">Интересно ли вам дальше изучать трейдинг?</span> <span class="reflection">Хотите ли вы продолжать именно с этим наставником?</span></p></div></div></section>
 <section class="signup" id="signup"><div class="wrap"><div><h2>Запись на вводный курс</h2><p>Оренбург · 2 недели · бесплатно</p></div><form><p class="note">Демонстрационная форма. Для показа используйте вымышленные данные.</p><label>Имя<input required placeholder="Как к вам обращаться"></label><label>Контакт для связи<input required placeholder="Телефон или Telegram"></label><button class="button">Записаться на курс ↗</button><p class="note" role="status"></p></form></div></section>
 </main><footer class="wrap foot">Школа трейдинга · Оренбург</footer>
 <script>
+const plot = document.querySelector('.plot');
+const trace = plot.querySelector('#price-trace').points;
+const probe = plot.querySelector('.chart-probe');
+function inspectChart(event) {
+  const pointer = new DOMPoint(event.clientX, event.clientY).matrixTransform(plot.getScreenCTM().inverse());
+  let nearest = trace[0];
+  for (const point of trace) {
+    if (Math.abs(point.x - pointer.x) < Math.abs(nearest.x - pointer.x)) nearest = point;
+  }
+  probe.setAttribute('transform', 'translate(' + nearest.x + ' 0)');
+  probe.querySelector('circle').setAttribute('cy', nearest.y);
+  probe.setAttribute('visibility', 'visible');
+}
+plot.addEventListener('pointermove', inspectChart);
+plot.addEventListener('pointerdown', inspectChart);
+for (const type of ['pointerleave', 'pointercancel']) {
+  plot.addEventListener(type, () => probe.setAttribute('visibility', 'hidden'));
+}
 document.querySelector('form').addEventListener('submit', event => {
   event.preventDefault();
   event.currentTarget.reset();
