@@ -49,9 +49,9 @@ h3 { font-size:clamp(23px,2.1vw,32px); font-weight:550; margin-bottom:16px }
 #course {display:block;padding-block:clamp(34px,5vw,76px)}
 #course h2 {text-align:center;margin-bottom:28px}
 .reason-cards {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:0;margin:0;list-style:none}
-.reason-cards li {display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:210px;padding:clamp(18px,1.8vw,28px);border-radius:22px;background:#f8e4e5;font-weight:550;line-height:1.35}
-.reason-icon {display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#d3dfd4;color:#244b3e}
-.reason-cards li:nth-child(even) .reason-icon {background:#f2d9bf;color:#89452b}
+.reason-cards li {display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:210px;padding:clamp(18px,1.8vw,28px);border-radius:22px;background:#f5bfc7;color:#37191f;box-shadow:inset 0 0 0 1px #da8e9b;font-weight:550;line-height:1.35}
+.reason-icon {display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#872b42;color:#fff}
+
 .reason-icon svg {width:32px;height:32px}
 #course .copy {margin-top:clamp(32px,4vw,60px);text-align:center}
 #course .copy p {text-wrap:balance}
@@ -161,8 +161,8 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
 .teachers .button:hover {background:#ffc69d}
 @media(max-width:700px){.teachers{grid-template-columns:1fr;gap:22px}.teachers img{aspect-ratio:1.55}}
 .reason-cards.benefit-cards {grid-template-columns:repeat(3,minmax(0,1fr));text-align:left}
-.benefit-cards li {background:#dfefdf}
-.benefit-cards li::before {content:"✓";display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:#c6e1ca;color:#245a3a;font-size:23px}
+.benefit-cards li {background:#aee1ba;color:#103922;box-shadow:inset 0 0 0 1px #70af82}
+.benefit-cards li::before {content:"✓";display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:#216140;color:#fff;font-size:23px}
 #course .benefit-cards + .course-takeaway {margin-top:24px}
 @media(max-width:700px){.reason-cards.benefit-cards{grid-template-columns:1fr}}
 #teachers {background:#292c29}
