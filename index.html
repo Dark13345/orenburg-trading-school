@@ -24,7 +24,7 @@ nav { min-height:76px; justify-content:space-between }
 .mark i { width:5px; height:15px; background:var(--rust) }
 .mark i:nth-child(2) {height:24px}.mark i:last-child{height:19px}
 .links { gap:28px; font-size:15px }.links a:hover{text-decoration:underline}
-.links a:last-child { padding:8px 16px; border:1px solid #aeb8ad; border-radius:22px }
+.links .signup-action a { padding:8px 16px; border:1px solid #aeb8ad; border-radius:22px }
 h1,h2,h3,p { margin:0 }
 h1,h2,h3 { letter-spacing:-.055em; line-height:1.04; text-wrap:balance }
 
@@ -64,8 +64,8 @@ h3 { font-size:clamp(23px,2.1vw,32px); font-weight:550; margin-bottom:16px }
 /* Course terms */
 .free { display:grid; grid-template-columns:1fr .95fr; align-items:start; gap:18px 8%; padding:clamp(44px,6.5vw,100px) clamp(6px,3vw,48px) }
 .free .copy { display:contents }
-.free .course-signup {grid-column:1;justify-self:start}
-@media(max-width:700px){.free .course-signup{grid-column:1}}
+.free .signup-action {grid-column:1;justify-self:start}
+@media(max-width:700px){.free .signup-action{grid-column:1}}
 .free .copy>p:first-child {grid-column:1;max-width:49ch}
 .free .terms {grid-column:2;grid-row:1 / 3;align-self:stretch;margin:0;padding:clamp(22px,3vw,44px);background:#f1e4d3;border-left:4px solid #bb623d}
 .terms strong {display:block;margin-bottom:12px;color:#813b23;font-size:clamp(23px,2vw,32px);font-weight:550;line-height:1.07;letter-spacing:-.045em}
@@ -98,7 +98,7 @@ form .button:hover {background:#81371f}
 .cover-frame img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center;border-radius:0}
 .hero h1 {font-size:clamp(30px,3.7vw,58px);line-height:1.04;margin:20px 0;font-weight:650;letter-spacing:-.055em}
 .hero h1 span {margin-top:.1em;color:#964527;font-size:.92em;letter-spacing:-.05em}
-.hero .button,.links a:last-child {display:inline-flex;align-items:center;gap:12px}
+.hero .button,.links .signup-action a {display:inline-flex;align-items:center;gap:12px}
 .free .terms {border:1px solid #deceba;border-top:4px solid #a9502d;border-radius:8px;background:linear-gradient(125deg,#f7eddf,#efe0cb)}
 .outcome .reflection {display:block;position:relative;padding:14px 12px 14px 32px;background:#faf9ef;border-bottom:1px solid #c8d0bc;font-weight:550;line-height:1.4}
 .reflection:first-of-type {margin-top:18px;border-radius:4px 4px 0 0}
@@ -118,7 +118,7 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
   .wrap {width:92%}.hero .wrap,#course,.free,.outcome,.signup .wrap {grid-template-columns:1fr;gap:22px}
   .hero .wrap>div:first-child {padding:0}.hero .wrap{padding-block:28px}.hero-photo{aspect-ratio:1.7}
   h1{font-size:clamp(40px,10vw,62px);margin:16px 0}.hero .button{margin-top:18px}
-  .links{gap:12px}.links a:first-child{display:none}.brand,.links{font-size:14px}
+  .links{gap:12px}.links>a:first-child{display:none}.brand,.links{font-size:14px}
   .free .terms,.free .copy>p:first-child{grid-row:auto;grid-column:auto}
   .outcome{gap:0}.outcome img{min-height:0;height:auto;aspect-ratio:2}
   .signup .wrap{padding:0}.signup h2{margin-bottom:14px}
@@ -170,12 +170,18 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
 #teachers figure {max-width:430px;width:100%;justify-self:center}
 #teachers img {aspect-ratio:1;width:100%;height:auto}
 @media(max-width:700px){#teachers figure{max-width:330px}}
+.signup-action {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.seat-note {display:inline-block;background:#eeecd9;color:#474b33;border-radius:20px;padding:4px 10px;font-size:12px;line-height:1.35;font-weight:550;white-space:nowrap}
+.seat-note[hidden] {display:none}
+.hero .signup-action,.teachers .signup-action {margin-top:22px}
+.hero .signup-action .button,.teachers .signup-action .button {margin-top:0}
+@media(max-width:700px){.links .signup-action{flex-direction:column;align-items:flex-end;gap:2px}.links .seat-note{font-size:10px;padding:2px 6px}}
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Основная навигация"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Школа трейдинга</a><div class="links"><a href="#course">О курсе</a><a href="#signup">Записаться ↗</a></div></nav></header>
+<header><nav class="wrap" aria-label="Основная навигация"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Школа трейдинга</a><div class="links"><a href="#course">О курсе</a><span class="signup-action"><a href="#signup">Записаться ↗</a><span class="seat-note" hidden></span></span></div></nav></header>
 <main id="top">
-<section class="hero"><div class="wrap"><div><h1>Первая школа трейдинга <span>в Оренбурге</span></h1><p>2 недели, чтобы познакомиться с трейдингом и понять, подходит ли вам эта профессия. Вводный курс бесплатный.</p><a class="button" href="#signup">Записаться на курс ↗</a></div>
+<section class="hero"><div class="wrap"><div><h1>Первая школа трейдинга <span>в Оренбурге</span></h1><p>2 недели, чтобы познакомиться с трейдингом и понять, подходит ли вам эта профессия. Вводный курс бесплатный.</p><span class="signup-action"><a class="button" href="#signup">Записаться на курс ↗</a><span class="seat-note" hidden></span></span></div>
 <div class="cover-frame"><img class="hero-photo" src="assets/lesson.webp" alt="Иллюстрация занятия: преподаватель и ученик разбирают график на экране" fetchpriority="high"></div></div></section>
 <section class="wrap" id="course" aria-labelledby="course-title">
   <div>
@@ -199,7 +205,7 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
     <p class="course-takeaway">За 2 недели курса вы сможете понять, подходит ли вам трейдинг, не увольняясь с текущей работы</p>
   </div>
 </section>
-<section class="wrap free"><h2>Почему курс бесплатный?</h2><div class="copy"><p>Для преподавателей курс — способ познакомиться с вами и показать свой подход. Вы можете оценить их работу до того, как решите, хотите ли продолжать.</p><a class="button course-signup" href="#signup">Записаться на курс</a><p class="terms"><strong><span>10%</span> от чистой прибыли</strong> — условие отдельного сопровождения после курса</p></div></section>
+<section class="wrap free"><h2>Почему курс бесплатный?</h2><div class="copy"><p>Для преподавателей курс — способ познакомиться с вами и показать свой подход. Вы можете оценить их работу до того, как решите, хотите ли продолжать.</p><span class="signup-action"><a class="button course-signup" href="#signup">Записаться на курс</a><span class="seat-note" hidden></span></span><p class="terms"><strong><span>10%</span> от чистой прибыли</strong> — условие отдельного сопровождения после курса</p></div></section>
 <section class="wrap outcome"><img src="assets/notebook.webp" alt="" loading="lazy" decoding="async"><div><h2>Что вы получите за 2 недели?</h2><div class="copy"><p>В течение 2 недель мы будем созваниваться каждый день, разбирать теорию трейдинга и сразу применять её на практике</p><p>Занятия будут проходить в удобное для вас время</p><h3 style="margin:22px 0 8px">Вы научитесь:</h3><ul style="margin:0;padding-left:1.2em"><li>анализировать рынок;</li><li>взвешивать риски;</li><li>открывать позиции;</li><li>учитывать экономические новости при анализе рынка;</li><li>объяснять, почему вы решили открыть позицию или подождать</li></ul></div></div></section>
 <section class="teachers wrap" id="teachers" aria-labelledby="teachers-title">
   <figure><img src="assets/instructor-studio.webp" width="840" height="840" alt="Сгенерированный студийный портрет для карточки преподавателя" loading="lazy"></figure>
@@ -208,7 +214,7 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
     <h2 id="teachers-title">Андрей Князев</h2>
     <p>Андрей торгует более 10 лет и за это время выпустил более 150 учеников. На курсе он покажет, как оценивает риск и решает, когда стоит открыть позицию</p>
     <p>По данным преподавателя, его торговый капитал превышает 100 000 долларов, а средняя годовая доходность составляет 25%</p>
-    <a class="button" href="#signup">Записаться на курс</a>
+    <span class="signup-action"><a class="button" href="#signup">Записаться на курс</a><span class="seat-note" hidden></span></span>
   </div>
 </section>
 <section class="signup" id="signup"><div class="wrap"><div><h2>Запись на вводный курс</h2><p>Оренбург · 2 недели · бесплатно</p></div><form id="course-application">
@@ -474,6 +480,19 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
   <a href="https://botfx.nl/privacy-policy" target="_blank" rel="noopener">Политика конфиденциальности</a>
 </div></footer>
 <script>
+const seatMonths = ['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const schoolMonth = new Intl.DateTimeFormat('en-US', {month:'numeric', timeZone:'Asia/Yekaterinburg'});
+function refreshSeatNotes() {
+  const month = seatMonths[Number(schoolMonth.format(new Date())) - 1];
+  for (const note of document.querySelectorAll('.seat-note')) {
+    note.textContent = 'Осталось 5 мест в ' + month;
+    note.hidden = false;
+  }
+}
+refreshSeatNotes();
+document.addEventListener('visibilitychange', refreshSeatNotes);
+setInterval(refreshSeatNotes, 60000);
+
 const application = document.getElementById('course-application');
 const region = application.elements.region;
 const phone = application.elements.phone;
