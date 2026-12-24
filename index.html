@@ -189,6 +189,9 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
   .stock-gift-art {position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.5;background-size:185% auto;background-position:left center}
   .stock-gift-copy {margin:0;padding:16px clamp(20px,5vw,52px) 25px;width:100%}
 }
+.teacher-stats {display:flex;flex-wrap:wrap;gap:14px clamp(22px,4vw,60px);padding:20px 0;margin:20px 0;list-style:none;border-block:1px solid #53635a;color:#e2e8de}
+.teacher-stats li {display:grid;gap:4px;font-size:15px}
+.teacher-stats strong {font-size:clamp(34px,4vw,60px);font-weight:600;letter-spacing:-.05em;line-height:1.04;color:#ffc094}
 </style>
 </head>
 <body>
@@ -234,7 +237,11 @@ input:focus-visible {border-color:#9c4527;outline:2px solid #b65c39;outline-offs
   <div class="teachers-copy">
     <p class="teacher-role">Трейдер и преподаватель курса</p>
     <h2 id="teachers-title">Андрей Князев</h2>
-    <p>Андрей торгует 8 лет и за это время выпустил более 150 учеников. На курсе он покажет, как оценивает риск и решает, когда стоит открыть позицию</p>
+    <ul class="teacher-stats" aria-label="Опыт преподавателя">
+      <li><strong>8 лет</strong> в трейдинге</li>
+      <li><strong>150+</strong> выпускников</li>
+    </ul>
+    <p>На курсе Андрей покажет, как оценивает риск и решает, когда открыть позицию</p>
     <span class="signup-action"><a class="button" href="#signup">Записаться на курс</a><span class="seat-note" hidden></span></span>
   </div>
 </section>
